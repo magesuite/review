@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="reviews.tab">
+            <block class="Magento\Framework\View\Element\Template" name="reviews.tab.ai_product_review_summary" as="ai_product_review_summary" template="MageSuite_Review::product/view/ai-product-review-summary.phtml" ifconfig="review/ai_product_review_summary/is_enabled">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">MageSuite\Review\ViewModel\AiProductReviewSummary</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

@@ -48,6 +48,36 @@
                     <comment><![CDATA[Select stores from which reviews will be visible together with reviews from current store.]]></comment>
                 </field>
             </group>
+            <group id="ai_product_review_summary" translate="label" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>AI Product Review Summary</label>
+                <field id="is_enabled" showInDefault="1" showInWebsite="1" showInStore="1" sortOrder="0" translate="label" type="select" canRestore="1">
+                    <label>Is Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="provider" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>AI Provider</label>
+                    <source_model>MageSuite\AiCore\Model\Config\Source\Provider</source_model>
+                    <comment>API keys, endpoints and default models are configured in MageSuite > AI Core > AI Providers.</comment>
+                </field>
+                <field id="model" translate="label comment" type="text" sortOrder="20" showInDefault="1">
+                    <label>AI Model</label>
+                    <comment>Overrides the model of the selected provider. Leave empty to use the model configured in AI Core.</comment>
+                </field>
+                <field id="max_tokens" translate="label" type="text" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Max Response Tokens</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="timeout" translate="label comment" type="text" sortOrder="40" showInDefault="1" canRestore="1">
+                    <label>Request Timeout (seconds)</label>
+                    <comment>Self-hosted models on CPU can be slow; allow a generous timeout.</comment>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="effort" translate="label comment" type="select" sortOrder="50" showInDefault="1" canRestore="1">
+                    <label>Effort</label>
+                    <source_model>MageSuite\Review\Model\Config\Source\AiProductReviewSummary\Effort</source_model>
+                    <comment>Used by Anthropic only. Controls how thoroughly the model reasons and how many tokens it spends.</comment>
+                </field>
+            </group>
         </section>
     </system>
 </config>

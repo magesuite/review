@@ -7,7 +7,8 @@
         "AFL-3.0"
     ],
     "require": {
-        "creativestyle/magesuite-frontend": ">=v3.5.9"
+        "creativestyle/magesuite-frontend": ">=v3.5.9",
+        "creativestyle/magesuite-ai-core": "^1.0"
     },
     "autoload": {
         "files": [
