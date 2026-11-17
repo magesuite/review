@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="magesuite_ai_product_review_summary" resource="default" engine="innodb" comment="MageSuite AI Product Review Summary">
+        <column xsi:type="int" name="summary_id" unsigned="true" nullable="false" identity="true" comment="Summary ID"/>
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false" comment="Product ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="text" name="summary" nullable="false" comment="Summary (JSON: verdict, pros, cons)"/>
+        <column xsi:type="int" name="review_count" unsigned="true" nullable="false" default="0" comment="Number of reviews the summary is based on"/>
+        <column xsi:type="timestamp" name="generated_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Generated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="summary_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="MAGESUITE_AI_PRODUCT_REVIEW_SUMMARY_PRODUCT_ID_STORE_ID">
+            <column name="product_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MAGESUITE_AI_PRD_REVIEW_SUMMARY_PRD_ID_CAT_PRD_ENTT_ENTT_ID" table="magesuite_ai_product_review_summary" column="product_id" referenceTable="catalog_product_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="MAGESUITE_AI_PRODUCT_REVIEW_SUMMARY_STORE_ID_STORE_STORE_ID" table="magesuite_ai_product_review_summary" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+    </table>
+</schema>

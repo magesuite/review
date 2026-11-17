@@ -13,6 +13,13 @@
             <share_between_stores>
                 <is_enabled>0</is_enabled>
             </share_between_stores>
+            <ai_product_review_summary>
+                <is_enabled>0</is_enabled>
+                <provider>anthropic</provider>
+                <max_tokens>16000</max_tokens>
+                <timeout>120</timeout>
+                <effort>low</effort>
+            </ai_product_review_summary>
         </review>
     </default>
 </config>
