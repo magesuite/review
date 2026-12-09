@@ -1,15 +1,19 @@
 <?php
 
+declare(strict_types=1);
+
 namespace MageSuite\Review\Service\Reviews;
 
 class ConfigurableChildReviewsCollectionProcessor extends ChildReviewsCollectionProcessor
 {
-    public function getCollectionForConfigurableProduct(\Magento\Catalog\Model\Product $product)
+    protected array $configurationDataByProductId = [];
+
+    public function getCollectionForConfigurableProduct(\Magento\Catalog\Model\Product $product): \Magento\Review\Model\ResourceModel\Review\Collection
     {
         return $this->getCollection($product);
     }
 
-    protected function getProductIds(\Magento\Catalog\Model\Product $product)
+    protected function getProductIds(\Magento\Catalog\Model\Product $product): array
     {
         /** @var \Magento\ConfigurableProduct\Model\Product\Type\Configurable $typeInstance */
         $typeInstance = $product->getTypeInstance();
@@ -28,12 +32,22 @@ class ConfigurableChildReviewsCollectionProcessor extends ChildReviewsCollection
         return $items;
     }
 
-    public function getConfigurationData(\Magento\Catalog\Model\Product $configurableProduct, $simpleProductId)
+    public function getConfigurationData(\Magento\Catalog\Model\Product $configurableProduct, int|string $simpleProductId): array
+    {
+        $configurableProductId = (int)$configurableProduct->getId();
+        $simpleProductId = (int)$simpleProductId;
+
+        if (!isset($this->configurationDataByProductId[$configurableProductId][$simpleProductId])) {
+            $this->configurationDataByProductId[$configurableProductId][$simpleProductId] = $this->resolveConfigurationData($configurableProduct, $simpleProductId);
+        }
+
+        return $this->configurationDataByProductId[$configurableProductId][$simpleProductId];
+    }
+
+    protected function resolveConfigurationData(\Magento\Catalog\Model\Product $configurableProduct, int $simpleProductId): array
     {
         $configurations = [];
-        /** @var \Magento\ConfigurableProduct\Model\Product\Type\Configurable $typeInstance */
-        $typeInstance = $configurableProduct->getTypeInstance();
-        $usedProducts = $typeInstance->getUsedProducts($configurableProduct);
+        $usedProducts = $configurableProduct->getTypeInstance()->getUsedProducts($configurableProduct);
         $simpleProduct = array_filter($usedProducts, function ($usedProduct) use ($simpleProductId) { //phpcs:ignore
             return (int)$usedProduct->getId() === (int)$simpleProductId;
         });
@@ -43,9 +57,9 @@ class ConfigurableChildReviewsCollectionProcessor extends ChildReviewsCollection
         }
 
         $simpleProduct = reset($simpleProduct);
-        $configurableOptions = $typeInstance->getConfigurableOptions($configurableProduct);
+        $configurableOptions = $configurableProduct->getTypeInstance()->getConfigurableOptions($configurableProduct);
 
-        foreach ($configurableOptions as $attributeId => $attributeData) {
+        foreach ($configurableOptions as $attributeData) {
             foreach ($attributeData as $childAttribute) {
                 if ($childAttribute['sku'] === $simpleProduct->getSku()) {
                     $configurations[$childAttribute['attribute_code']] = [
